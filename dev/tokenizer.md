@@ -1,0 +1,8 @@
+- [x] Implement whitespace tokenizer
+- [x] Use the tiktoken tokenizer GPT-2
+- [ ]  BPE
+  - [ ] Understand MiniBPE
+  - [ ] Understand RustBPE
+  - [ ] Implement RustBPE training
+- [ ] What is render_conversation doing?
+- [ ] What is render_for_compleition?

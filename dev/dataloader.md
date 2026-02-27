@@ -1,0 +1,6 @@
+- [x] List all parquet files in the data directory 
+- [x] Create a batch loader to load all the text files in from parquet 
+- [x] Resume batch from checkpoint
+- [x] Abstract away the tokenizer
+- [x] Created inputs and targets in the dataloder 
+- [ ] Implement logic to read data in parallel 
