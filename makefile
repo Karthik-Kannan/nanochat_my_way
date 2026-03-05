@@ -1,0 +1,11 @@
+.PHONY: dev clean
+
+dev:
+	(command -v uv >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh) && \
+	export PATH="$$HOME/.local/bin:$$PATH" && \
+	uv venv venv && \
+	. venv/bin/activate && uv sync --active && \
+	mkdir -p test_data
+
+clean:
+	rm -rf venv test_data

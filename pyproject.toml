@@ -1,0 +1,11 @@
+[project]
+name = "nanochat-my-way"
+version = "0.1.0"
+description = ""
+requires-python = ">=3.10"
+dependencies = [
+    "pyarrow",
+    "requests",
+    "torch",
+    "tiktoken",
+]

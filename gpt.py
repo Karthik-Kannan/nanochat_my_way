@@ -13,4 +13,3 @@ class GPTConfig:
     n_kv_head = 6 # What is this used for 
     n_layer =6
 
-

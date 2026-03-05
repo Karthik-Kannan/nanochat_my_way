@@ -1,4 +1,0 @@
-pyarrow
-requests
-torch
-tiktoken
