@@ -96,7 +96,33 @@ class BPETokenizer:
         """Decode a batch of token lists back into text."""
         
         return [self.enc.decode(tokens) for tokens in tokens_batch]
-        
+
+
+def get_vocab_size(encoding_name: str) -> int:
+    """
+    Calculates the total vocabulary size for a given tiktoken encoding.
+
+    Args:
+        encoding_name: The name of the encoding (e.g., 'gpt2', 'cl100k_base').
+
+    Returns:
+        The total vocabulary size (number of mergeable tokens + number of special tokens).
+    """
+    enc = tiktoken.get_encoding(encoding_name)
+    
+    # The number of standard tokens
+    num_mergeable_tokens = len(enc._mergeable_ranks)
+    
+    # The number of special tokens (e.g., <|endoftext|>)
+    num_special_tokens = len(enc._special_tokens)
+    
+    # The total vocabulary size
+    total_vocab_size = num_mergeable_tokens + num_special_tokens
+    
+    return total_vocab_size
+
+
+
 if __name__ == "__main__":    # Example usage of the tokenizers
     text_batch = ["Hello world", "This is a test"]
     
@@ -104,3 +130,4 @@ if __name__ == "__main__":    # Example usage of the tokenizers
     print("BPE Tokenizer:")
     print("Encoded:", bpe.encode(text_batch))
     print("Decoded:", bpe.decode(bpe.encode(text_batch)))
+    print(get_vocab_size("gpt2"))
