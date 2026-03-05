@@ -5,7 +5,7 @@ import requests
 import shutil
 
 HF_DIR = "https://huggingface.co/datasets/karpathy/fineweb-edu-100b-shuffle/resolve/main"
-LOCAL_DIR = '/home/karthik/git/transformer_from_scratch/test_data/'
+LOCAL_DIR = './test_data/'
 parquet_number = 2
 index_to_filename = lambda index: f"shard_{index:05d}.parquet" #
 
