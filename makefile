@@ -1,4 +1,4 @@
-.PHONY: dev clean
+.PHONY: dev clean clean-all
 
 dev:
 	(command -v uv >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh) && \
@@ -8,4 +8,7 @@ dev:
 	mkdir -p test_data
 
 clean:
-	rm -rf venv test_data
+	rm -rf venv
+
+make clean-all: clean
+	rm -rf test_data
